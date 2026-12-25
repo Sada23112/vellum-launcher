@@ -311,9 +311,14 @@ class MainActivity : android.app.Activity() {
 
     private fun setupClickActions() {
         binding.memoryCard.setOnClickListener {
-            openIntentSafe(Intent(Settings.ACTION_MEMORY_CARD_SETTINGS).takeIf {
-                it.resolveActivity(packageManager) != null
-            } ?: Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+            val pulseLaunch = packageManager.getLaunchIntentForPackage("app.vellum.pulse")
+            if (pulseLaunch != null) {
+                openIntentSafe(pulseLaunch)
+            } else {
+                openIntentSafe(Intent(Settings.ACTION_MEMORY_CARD_SETTINGS).takeIf {
+                    it.resolveActivity(packageManager) != null
+                } ?: Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+            }
         }
         binding.memoryCard.setOnLongClickListener {
             openIntentSafe(Intent(Settings.ACTION_SETTINGS))
