@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Specular hairline glass border (subtle top light catch) -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_border_top"
+                android:centerColor="@color/glass_border_bottom"
+                android:endColor="@color/glass_border_bottom" />
+        </shape>
+    </item>
+    <!-- Smoked translucent fill inset by 1dp -->
+    <item
+        android:top="1dp"
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="23dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#B4222628"
+                android:endColor="#A6171A1B" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vellum</string>
+    <string name="search_hint">Search apps…</string>
+    <string name="memory_label">Memory</string>
+    <string name="action_clean">Clean</string>
+    <string name="action_cleaned">Cleaned</string>
+    <string name="action_focus">Focus</string>
+    <string name="action_focus_on">Focusing</string>
+    <string name="utility_calculator">Calculator</string>
+    <string name="utility_settings">Settings</string>
+    <string name="all_apps">All apps</string>
+    <string name="no_apps_found">No matching apps</string>
+    <string name="focus_badge">Focus active · hidden apps muted</string>
+</resources>

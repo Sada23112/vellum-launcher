@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_dialog"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="Vellum Settings"
+        android:textColor="@color/vellum_on_surface"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="monospace"
+        android:text="Ultra-light glass · 0 background services"
+        android:textColor="@color/vellum_text_muted"
+        android:textSize="11sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="10dp"
+        android:background="@color/glass_divider" />
+
+    <Switch
+        android:id="@+id/switchMonochrome"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:fontFamily="sans-serif"
+        android:text="Monochrome glass icons"
+        android:textColor="@color/vellum_on_surface"
+        android:textSize="14.5sp" />
+
+    <Switch
+        android:id="@+id/switchInstantMotion"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:fontFamily="sans-serif"
+        android:text="Zero-animation speed mode"
+        android:textColor="@color/vellum_on_surface"
+        android:textSize="14.5sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif"
+        android:text="Wallpaper tint depth"
+        android:textColor="@color/vellum_on_surface_variant"
+        android:textSize="13sp" />
+
+    <SeekBar
+        android:id="@+id/seekScrim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:max="180"
+        android:progress="64" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@color/glass_divider" />
+
+    <TextView
+        android:id="@+id/btnSetDefault"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_glass_button"
+        android:gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:text="Set as default launcher"
+        android:textColor="@color/vellum_primary"
+        android:textSize="13.5sp" />
+
+    <TextView
+        android:id="@+id/btnDeviceSettings"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_row_ripple"
+        android:gravity="center"
+        android:fontFamily="sans-serif"
+        android:text="Open Android Settings"
+        android:textColor="@color/vellum_on_surface_variant"
+        android:textSize="13.5sp" />
+</LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Overlapping frosted glass panes geometric emblem -->
+    <path
+        android:fillColor="#4496CFE4"
+        android:pathData="M34,30L64,30C68.4,30 72,33.6 72,38L72,62C72,66.4 68.4,70 64,70L34,70C29.6,70 26,66.4 26,62L26,38C26,33.6 29.6,30 34,30z" />
+    <path
+        android:fillColor="#CC96CFE4"
+        android:pathData="M44,38L74,38C78.4,38 82,41.6 82,46L82,70C82,74.4 78.4,78 74,78L44,78C39.6,78 36,74.4 36,70L36,46C36,41.6 39.6,38 44,38z" />
+    <path
+        android:fillColor="#26111415"
+        android:pathData="M44,38L72,38L72,62C72,66.4 68.4,70 64,70L36,70L36,46C36,41.6 39.6,38 44,38z" />
+</vector>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vellum Design System Tokens (from Stitch DESIGN.md) -->
+    <color name="vellum_primary">#96CFE4</color>
+    <color name="vellum_primary_container">#6BA4B8</color>
+    <color name="vellum_on_primary">#003543</color>
+    <color name="vellum_secondary_container">#354A51</color>
+    <color name="vellum_on_secondary_container">#C6DCE4</color>
+    <color name="vellum_tertiary">#FAB988</color>
+    <color name="vellum_success">#6FB98F</color>
+    <color name="vellum_warning">#E0AE72</color>
+
+    <color name="vellum_bg_fallback">#111415</color>
+    <color name="vellum_scrim">#40111415</color>
+    <color name="vellum_drawer_scrim">#C80D1011</color>
+
+    <!-- Smoked frosted glass fills (single-pass GPU-cheap translucency) -->
+    <color name="glass_card_fill">#AA1D2021</color>
+    <color name="glass_bento_fill">#B51D2021</color>
+    <color name="glass_dock_fill">#C2282A2C</color>
+    <color name="glass_button_fill">#B8282A2C</color>
+    <color name="glass_button_pressed">#D9373A3B</color>
+    <color name="glass_focus_active_fill">#CC354A51</color>
+    <color name="glass_dialog_fill">#E8191C1D</color>
+
+    <!-- Specular hairline edges -->
+    <color name="glass_border_top">#599AA8AF</color>
+    <color name="glass_border_bottom">#3340484B</color>
+    <color name="glass_divider">#3340484B</color>
+    <color name="glass_track">#55323536</color>
+
+    <!-- Text hierarchy -->
+    <color name="vellum_on_surface">#E6E8E9</color>
+    <color name="vellum_on_surface_variant">#B2BBC0</color>
+    <color name="vellum_text_muted">#8A9296</color>
+</resources>
