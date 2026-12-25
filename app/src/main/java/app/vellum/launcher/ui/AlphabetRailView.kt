@@ -22,14 +22,18 @@ class AlphabetRailView @JvmOverloads constructor(
 
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.vellum_text_muted)
-        textSize = resources.displayMetrics.scaledDensity * 10.5f
+        textSize = android.util.TypedValue.applyDimension(
+            android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f, resources.displayMetrics
+        )
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create("monospace", Typeface.NORMAL)
     }
 
     private val activePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.vellum_primary)
-        textSize = resources.displayMetrics.scaledDensity * 12f
+        textSize = android.util.TypedValue.applyDimension(
+            android.util.TypedValue.COMPLEX_UNIT_SP, 12f, resources.displayMetrics
+        )
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create("monospace", Typeface.BOLD)
     }

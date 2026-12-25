@@ -31,6 +31,15 @@
         android:background="@color/glass_divider" />
 
     <Switch
+        android:id="@+id/switchVellumWallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:fontFamily="sans-serif"
+        android:text="Built-in Vellum wallpaper"
+        android:textColor="@color/vellum_on_surface"
+        android:textSize="14.5sp" />
+
+    <Switch
         android:id="@+id/switchMonochrome"
         android:layout_width="match_parent"
         android:layout_height="46dp"
@@ -63,7 +72,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:max="180"
-        android:progress="64" />
+        android:progress="40" />
 
     <View
         android:layout_width="match_parent"
@@ -71,6 +80,18 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp"
         android:background="@color/glass_divider" />
+
+    <TextView
+        android:id="@+id/btnApplyWallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_glass_button"
+        android:gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:text="Apply mineral wallpaper to phone"
+        android:textColor="@color/vellum_on_surface"
+        android:textSize="13sp" />
 
     <TextView
         android:id="@+id/btnSetDefault"

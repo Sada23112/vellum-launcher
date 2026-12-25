@@ -2,6 +2,8 @@ package app.vellum.launcher
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.app.WallpaperManager
+import android.app.role.RoleManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -30,6 +32,7 @@ import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -89,11 +92,13 @@ class MainActivity : android.app.Activity() {
         setContentView(binding.root)
 
         applyEdgeToEdgeInsets()
+        applyWallpaperPreference()
         applyScrimAlpha()
         setupDrawer()
         setupGestures()
         setupClickActions()
         updateFocusUi()
+        updateDefaultHomeBanner()
         updateSystemReadouts()
         registerPackageListener()
         loadAppsAsync()
@@ -101,6 +106,7 @@ class MainActivity : android.app.Activity() {
 
     override fun onResume() {
         super.onResume()
+        updateDefaultHomeBanner()
         updateSystemReadouts()
         handler.removeCallbacks(statsTicker)
         handler.postDelayed(statsTicker, STATS_INTERVAL_MS)
@@ -165,6 +171,52 @@ class MainActivity : android.app.Activity() {
     private fun applyScrimAlpha() {
         val color = Color.argb(prefs.scrimAlpha, 17, 20, 21)
         binding.wallpaperScrim.setBackgroundColor(color)
+    }
+
+    private fun applyWallpaperPreference() {
+        binding.vellumWallpaperImage.visibility =
+            if (prefs.useVellumWallpaper) View.VISIBLE else View.GONE
+    }
+
+    private fun isDefaultHome(): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = getSystemService(RoleManager::class.java)
+            if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME)) {
+                return rm.isRoleHeld(RoleManager.ROLE_HOME)
+            }
+        }
+        val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val resolveInfo = packageManager.resolveActivity(homeIntent, 0)
+        return resolveInfo?.activityInfo?.packageName == packageName
+    }
+
+    private fun updateDefaultHomeBanner() {
+        val shouldShow = !isDefaultHome() && !prefs.dismissedDefaultPrompt
+        binding.defaultHomeBanner.visibility = if (shouldShow) View.VISIBLE else View.GONE
+    }
+
+    private fun requestDefaultHome() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = getSystemService(RoleManager::class.java)
+            if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME) && !rm.isRoleHeld(RoleManager.ROLE_HOME)) {
+                try {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(rm.createRequestRoleIntent(RoleManager.ROLE_HOME), REQ_ROLE_HOME)
+                    return
+                } catch (_: Exception) {
+                }
+            }
+        }
+        openIntentSafe(Intent(Settings.ACTION_HOME_SETTINGS))
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_ROLE_HOME) {
+            updateDefaultHomeBanner()
+        }
     }
 
     private fun setupDrawer() {
@@ -288,6 +340,14 @@ class MainActivity : android.app.Activity() {
             utilityLeftApp?.let { launchApp(it) } ?: openDrawer(focusSearch = true)
         }
         binding.utilitySettingsButton.setOnClickListener { showSettingsDialog() }
+
+        binding.btnBannerSetDefault.setOnClickListener {
+            requestDefaultHome()
+        }
+        binding.btnBannerLater.setOnClickListener {
+            prefs.dismissedDefaultPrompt = true
+            binding.defaultHomeBanner.visibility = View.GONE
+        }
     }
 
     private fun registerPackageListener() {
@@ -312,7 +372,7 @@ class MainActivity : android.app.Activity() {
                 prefs.setPinnedPackages(defaults)
                 prefs.hasSeededFavorites = true
             }
-            val calc = repository.findUtilityApp(loaded, "calc")
+            val calc = repository.findUtilityApp(loaded, "calc", listOf("app.vellum.calc"))
             handler.post {
                 allApps = loaded
                 utilityLeftApp = calc
@@ -581,13 +641,20 @@ class MainActivity : android.app.Activity() {
         val view = layoutInflater.inflate(R.layout.dialog_settings, null)
         dialog.setContentView(view)
 
+        val wallSwitch = view.findViewById<Switch>(R.id.switchVellumWallpaper)
         val monoSwitch = view.findViewById<Switch>(R.id.switchMonochrome)
         val instantSwitch = view.findViewById<Switch>(R.id.switchInstantMotion)
         val scrimSeek = view.findViewById<SeekBar>(R.id.seekScrim)
 
+        wallSwitch.isChecked = prefs.useVellumWallpaper
         monoSwitch.isChecked = prefs.monochromeIcons
         instantSwitch.isChecked = prefs.instantMotion
         scrimSeek.progress = prefs.scrimAlpha
+
+        wallSwitch.setOnCheckedChangeListener { _, checked ->
+            prefs.useVellumWallpaper = checked
+            applyWallpaperPreference()
+        }
 
         monoSwitch.setOnCheckedChangeListener { _, checked ->
             prefs.monochromeIcons = checked
@@ -610,8 +677,29 @@ class MainActivity : android.app.Activity() {
             override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
         })
 
+        view.findViewById<TextView>(R.id.btnApplyWallpaper).setOnClickListener {
+            bgExecutor.execute {
+                val ok = try {
+                    WallpaperManager.getInstance(applicationContext)
+                        .setResource(R.drawable.vellum_wallpaper_mineral)
+                    true
+                } catch (_: Exception) {
+                    false
+                }
+                handler.post {
+                    Toast.makeText(
+                        this,
+                        if (ok) "Vellum mineral wallpaper applied" else "Couldn't set wallpaper",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+            dialog.dismiss()
+        }
+
         view.findViewById<TextView>(R.id.btnSetDefault).setOnClickListener {
-            openIntentSafe(Intent(Settings.ACTION_HOME_SETTINGS))
+            prefs.dismissedDefaultPrompt = false
+            requestDefaultHome()
             dialog.dismiss()
         }
 
@@ -687,5 +775,6 @@ class MainActivity : android.app.Activity() {
 
     companion object {
         private const val STATS_INTERVAL_MS = 2500L
+        private const val REQ_ROLE_HOME = 1001
     }
 }

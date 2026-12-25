@@ -120,7 +120,18 @@ class AppRepository(private val context: Context) {
         val chosen = ArrayList<String>(LauncherPrefs.MAX_PINNED)
         val usedPkgs = HashSet<String>()
 
+        // Prefer any installed Vellum companion apps (except Vellum Calc which sits in the utility footer)
+        for (app in allApps) {
+            if (chosen.size >= LauncherPrefs.MAX_PINNED) break
+            if (app.packageName.startsWith("app.vellum.") && app.packageName != "app.vellum.calc") {
+                if (usedPkgs.add(app.packageName)) {
+                    chosen.add(app.packageName)
+                }
+            }
+        }
+
         for (hints in priorityHints) {
+            if (chosen.size >= LauncherPrefs.MAX_PINNED) break
             val match = allApps.firstOrNull { app ->
                 val pkgLower = app.packageName.lowercase(Locale.ROOT)
                 app.packageName !in usedPkgs &&
@@ -142,7 +153,21 @@ class AppRepository(private val context: Context) {
         return chosen
     }
 
-    fun findUtilityApp(allApps: List<AppEntry>, keyword: String): AppEntry? {
+    fun findUtilityApp(
+        allApps: List<AppEntry>,
+        keyword: String,
+        preferredPackages: List<String> = emptyList()
+    ): AppEntry? {
+        // 1. Always prefer our own Vellum suite companion apps first
+        for (preferred in preferredPackages) {
+            allApps.firstOrNull { it.packageName == preferred }?.let { return it }
+        }
+        // 2. Next prefer any app.vellum.* app matching the keyword
+        allApps.firstOrNull {
+            it.packageName.startsWith("app.vellum.") &&
+                (it.searchKey.contains(keyword) || it.packageName.lowercase(Locale.ROOT).contains(keyword))
+        }?.let { return it }
+        // 3. Fallback to installed system/third-party app
         return allApps.firstOrNull {
             it.searchKey.contains(keyword) || it.packageName.lowercase(Locale.ROOT).contains(keyword)
         }

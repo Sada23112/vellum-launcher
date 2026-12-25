@@ -4,6 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Built-in dark brushed-mineral wallpaper (toggleable in Vellum Settings) -->
+    <ImageView
+        android:id="@+id/vellumWallpaperImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/vellum_wallpaper_mineral" />
+
     <!-- Subtle tint scrim so glass stays crisp over bright or dark wallpapers -->
     <View
         android:id="@+id/wallpaperScrim"
@@ -221,6 +230,76 @@
             android:textColor="@color/vellum_success"
             android:textSize="11sp"
             android:visibility="invisible" />
+
+        <!-- First-run frosted prompt card when Vellum is not yet the default Home app -->
+        <LinearLayout
+            android:id="@+id/defaultHomeBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_glass_bento"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Set Vellum as default home?"
+                    android:textColor="@color/vellum_on_surface"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="Press Home anytime to return here"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnBannerLater"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_row_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Later"
+                android:textColor="@color/vellum_text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnBannerSetDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_glass_button_active"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="Set"
+                android:textColor="@color/vellum_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <!-- Open wallpaper breathing room -->
         <Space

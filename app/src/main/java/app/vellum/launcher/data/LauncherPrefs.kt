@@ -24,8 +24,16 @@ class LauncherPrefs(context: Context) {
         set(value) = prefs.edit().putBoolean(KEY_INSTANT_MOTION, value).apply()
 
     var scrimAlpha: Int
-        get() = prefs.getInt(KEY_SCRIM_ALPHA, 64)
+        get() = prefs.getInt(KEY_SCRIM_ALPHA, 40)
         set(value) = prefs.edit().putInt(KEY_SCRIM_ALPHA, value.coerceIn(0, 180)).apply()
+
+    var useVellumWallpaper: Boolean
+        get() = prefs.getBoolean(KEY_VELLUM_WALLPAPER, true)
+        set(value) = prefs.edit().putBoolean(KEY_VELLUM_WALLPAPER, value).apply()
+
+    var dismissedDefaultPrompt: Boolean
+        get() = prefs.getBoolean(KEY_DISMISSED_DEFAULT, false)
+        set(value) = prefs.edit().putBoolean(KEY_DISMISSED_DEFAULT, value).apply()
 
     fun getPinnedPackages(): List<String> {
         val raw = prefs.getString(KEY_PINNED, "").orEmpty()
@@ -72,5 +80,7 @@ class LauncherPrefs(context: Context) {
         private const val KEY_MONO_ICONS = "mono_icons"
         private const val KEY_INSTANT_MOTION = "instant_motion"
         private const val KEY_SCRIM_ALPHA = "scrim_alpha"
+        private const val KEY_VELLUM_WALLPAPER = "vellum_wallpaper"
+        private const val KEY_DISMISSED_DEFAULT = "dismissed_default_home"
     }
 }

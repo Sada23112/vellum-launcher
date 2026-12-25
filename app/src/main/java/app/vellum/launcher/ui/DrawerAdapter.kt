@@ -50,8 +50,22 @@ class DrawerAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val app = items[position]
         holder.label.text = app.label
-        holder.badge.visibility = if (app.packageName in pinnedSet) View.VISIBLE else View.GONE
-        holder.badge.text = if (app.packageName in pinnedSet) "PIN" else ""
+        val isPinned = app.packageName in pinnedSet
+        val isVellumSuite = app.packageName.startsWith("app.vellum.")
+        when {
+            isPinned -> {
+                holder.badge.visibility = View.VISIBLE
+                holder.badge.text = "PIN"
+            }
+            isVellumSuite -> {
+                holder.badge.visibility = View.VISIBLE
+                holder.badge.text = "VELLUM"
+            }
+            else -> {
+                holder.badge.visibility = View.GONE
+                holder.badge.text = ""
+            }
+        }
 
         holder.icon.setImageDrawable(repository.getIcon(app))
         holder.icon.colorFilter = if (monochrome) monoFilter else null
