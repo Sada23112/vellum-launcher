@@ -15,7 +15,7 @@ class AppRepository(private val context: Context) {
     private val selfPkg: String = context.packageName
 
     // Compact icon LRU cache tuned for 4 GB RAM devices
-    private val iconCache = object : LruCache<String, Drawable>(64) {}
+    private val iconCache = object : LruCache<String, Drawable>(48) {}
 
     @Volatile
     private var cachedApps: List<AppEntry> = emptyList()

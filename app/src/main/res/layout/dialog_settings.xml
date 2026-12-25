@@ -19,9 +19,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:fontFamily="monospace"
-        android:text="Ultra-light glass · 0 background services"
+        android:text="Memory→Pulse · Calc→Vellum Calc · Hold Focus→Focus"
         android:textColor="@color/vellum_text_muted"
-        android:textSize="11sp" />
+        android:textSize="10.5sp" />
 
     <View
         android:layout_width="match_parent"

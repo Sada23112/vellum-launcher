@@ -337,6 +337,15 @@ class MainActivity : android.app.Activity() {
             renderFavorites()
             refreshDrawerList(binding.drawerSearchInput.text?.toString().orEmpty())
         }
+        binding.focusButton.setOnLongClickListener {
+            val focusLaunch = packageManager.getLaunchIntentForPackage("app.vellum.focus")
+            if (focusLaunch != null) {
+                openIntentSafe(focusLaunch)
+            } else {
+                openDrawer(focusSearch = true)
+            }
+            true
+        }
 
         binding.searchDock.setOnClickListener { openDrawer(focusSearch = true) }
         binding.drawerOpenButton.setOnClickListener { openDrawer(focusSearch = false) }
